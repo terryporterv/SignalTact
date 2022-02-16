@@ -1,0 +1,10 @@
+docs/.cache/
+build/
+node_modules/
+AGENTS.md
+dist/
+*.log
+.env
+*.local
+.DS_Store
+.idea/
