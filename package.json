@@ -1,0 +1,23 @@
+{
+  "name": "signaltact-field-notes",
+  "version": "0.1.0",
+  "description": "A solo sketchbook that spins up random personal project ideas around signals and tactile tech.",
+  "main": "src/cli.js",
+  "type": "module",
+  "bin": {
+    "signaltact": "./src/cli.js"
+  },
+  "scripts": {
+    "idea": "node src/cli.js",
+    "test": "node tests/run.js"
+  },
+  "keywords": [
+    "solo",
+    "random-idea",
+    "signal",
+    "tactile"
+  ],
+  "engines": {
+    "node": ">=14"
+  }
+}
