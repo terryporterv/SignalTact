@@ -1,4 +1,5 @@
 import { themeSets } from '../data/themes.js';
+import { randomChoice } from './utils.js';
 
 const projectTypes = [
   'tooling sketch',
@@ -12,10 +13,6 @@ const projectTypes = [
 const mediums = ['web', 'mobile', 'desktop', 'console', 'embedded', 'wearable'];
 const focuses = ['tactile audio', 'gesture tuning', 'signal chains', 'ambient sensing', 'kinesthetic feedback'];
 const tones = ['warm', 'curious', 'pragmatic', 'playful', 'experimental'];
-
-function randomChoice(list) {
-  return list[Math.floor(Math.random() * list.length)];
-}
 
 export function buildIdea() {
   const medium = randomChoice(mediums);
