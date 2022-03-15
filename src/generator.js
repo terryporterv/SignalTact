@@ -1,5 +1,6 @@
 import { themeSets } from '../data/themes.js';
 import { randomChoice } from './utils.js';
+import { selectPrompt } from './promptBank.js';
 
 const projectTypes = [
   'tooling sketch',
@@ -20,16 +21,19 @@ export function buildIdea() {
   const tone = randomChoice(tones);
   const projectType = randomChoice(projectTypes);
   const theme = randomChoice(themeSets);
+  const prompt = selectPrompt();
   return {
     title: `SignalTact ${projectType} for ${medium}`,
     focus: `Blend ${focus} into a ${medium} surface with tactile notes and quiet sensors`,
     hook: `${tone.charAt(0).toUpperCase() + tone.slice(1)} signal motifs keep the story believable. ${theme.note}`,
     tone,
-    theme: theme.name
+    theme: theme.name,
+    prompt: prompt.scenario,
+    vibe: prompt.vibe
   };
 }
 
 export function formatIdea(idea) {
   const titleUnderline = '-'.repeat(idea.title.length);
-  return `\n${idea.title}\n${titleUnderline}\nTheme: ${idea.theme}\nFocus: ${idea.focus}\nHook: ${idea.hook}\nMood: ${idea.tone}\n`;
+  return `\n${idea.title}\n${titleUnderline}\nTheme: ${idea.theme}\nPrompt: ${idea.prompt}\nVibe: ${idea.vibe}\nFocus: ${idea.focus}\nHook: ${idea.hook}\nMood: ${idea.tone}\n`;
 }
