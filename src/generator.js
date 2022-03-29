@@ -1,4 +1,5 @@
 import { themeSets } from '../data/themes.js';
+import { projectArcs } from '../data/arcs.js';
 import { randomChoice } from './utils.js';
 import { selectPrompt } from './promptBank.js';
 
@@ -22,6 +23,7 @@ export function buildIdea() {
   const projectType = randomChoice(projectTypes);
   const theme = randomChoice(themeSets);
   const prompt = selectPrompt();
+  const arc = randomChoice(projectArcs);
   return {
     title: `SignalTact ${projectType} for ${medium}`,
     focus: `Blend ${focus} into a ${medium} surface with tactile notes and quiet sensors`,
@@ -29,11 +31,13 @@ export function buildIdea() {
     tone,
     theme: theme.name,
     prompt: prompt.scenario,
-    vibe: prompt.vibe
+    vibe: prompt.vibe,
+    arc: arc.stage,
+    arcNote: arc.pulse
   };
 }
 
 export function formatIdea(idea) {
   const titleUnderline = '-'.repeat(idea.title.length);
-  return `\n${idea.title}\n${titleUnderline}\nTheme: ${idea.theme}\nPrompt: ${idea.prompt}\nVibe: ${idea.vibe}\nFocus: ${idea.focus}\nHook: ${idea.hook}\nMood: ${idea.tone}\n`;
+  return `\n${idea.title}\n${titleUnderline}\nTheme: ${idea.theme}\nArc: ${idea.arc}\nArc notes: ${idea.arcNote}\nPrompt: ${idea.prompt}\nVibe: ${idea.vibe}\nFocus: ${idea.focus}\nHook: ${idea.hook}\nMood: ${idea.tone}\n`;
 }
